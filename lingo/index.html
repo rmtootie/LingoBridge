@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LingoBridge - Filipino Sociolect Learning Platform</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Loading Animation -->
+    <div id="loadingScreen" class="loading-screen">
+        <div class="loading-content">
+            <div class="loading-spinner"></div>
+            <p>Hinihintay ang LingoBridge...</p>
+        </div>
+    </div>
+
+    <!-- Header -->
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-section">
+                <img src="logo.jpg" alt="ASHS Logo" class="school-logo">
+                <div class="title-container">
+                    <h1 class="site-title">LingoBridge</h1>
+                    <p class="site-subtitle">Tulay sa Wikang Filipino</p>
+                </div>
+            </div>
+            <div class="header-actions">
+                <button class="icon-btn" id="settingsBtn" title="Settings">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <circle cx="12" cy="12" r="3"></circle>
+                        <path d="M12 1v6m0 6v6m0-18a2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82 1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1 1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2z"></path>
+                    </svg>
+                </button>
+                <button class="icon-btn" id="profileBtn" title="Profile">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                        <circle cx="12" cy="7" r="4"></circle>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content" id="mainContent">
+        <!-- Homepage -->
+        <div id="homepage" class="page active">
+            <div class="hero-section">
+                <h2 class="hero-title">Tuklasin ang Iba't Ibang Sosyolek</h2>
+                <p class="hero-description">Matutunan ang wika ng modernong Pilipino sa pamamagitan ng iba't ibang sociolect na ginagamit sa kasalukuyan.</p>
+            </div>
+
+            <!-- Word of the Day -->
+            <div class="word-of-day">
+                <div class="wotd-badge">Salita ng Araw</div>
+                <div class="wotd-content">
+                    <h3 class="wotd-word" id="wotdWord">Charot</h3>
+                    <p class="wotd-meaning" id="wotdMeaning">Nagbibiro lamang; hindi totoo</p>
+                    <p class="wotd-example" id="wotdExample">"Magaling ka talaga... charot!"</p>
+                </div>
+            </div>
+
+            <!-- How to Use Guide -->
+            <div class="how-to-use">
+                <h3 class="guide-title">📚 Paano Gamitin ang LingoBridge</h3>
+                <div class="guide-steps">
+                    <div class="guide-step">
+                        <div class="step-number">1</div>
+                        <div class="step-content">
+                            <h4>Pumili ng Sosyolek</h4>
+                            <p>I-click ang card ng sosyolek na gusto mong pag-aralan</p>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">2</div>
+                        <div class="step-content">
+                            <h4>Maghanap o Mag-browse</h4>
+                            <p>Gamitin ang search bar o tingnan ang lahat ng salita</p>
+                        </div>
+                    </div>
+                    <div class="guide-step">
+                        <div class="step-number">3</div>
+                        <div class="step-content">
+                            <h4>Matuto!</h4>
+                            <p>Basahin ang kahulugan, halimbawa, at translation</p>
+                        </div>
+                    </div>
+                </div>
+                <p class="guide-note">💡 Mag-login para ma-save ang iyong favorites at search history!</p>
+            </div>
+
+            <!-- Sociolect Cards -->
+            <div class="sociolect-grid">
+                <div class="sociolect-card" data-sociolect="gay-lingo">
+                    <div class="card-icon">💅</div>
+                    <h3 class="card-title">Gay Lingo</h3>
+                    <p class="card-description">Wika ng LGBTQ+ community na puno ng creativity at humor</p>
+                    <div class="card-hover-effect"></div>
+                </div>
+
+                <div class="sociolect-card" data-sociolect="balbal">
+                    <div class="card-icon">🗣️</div>
+                    <h3 class="card-title">Balbal</h3>
+                    <p class="card-description">Impormal na salita na ginagamit sa kalye at pang-araw-araw</p>
+                    <div class="card-hover-effect"></div>
+                </div>
+
+                <div class="sociolect-card" data-sociolect="konyo">
+                    <div class="card-icon">☕</div>
+                    <h3 class="card-title">Konyo</h3>
+                    <p class="card-description">Halo ng Tagalog at Ingles na karaniwang ginagamit sa Metro Manila</p>
+                    <div class="card-hover-effect"></div>
+                </div>
+
+                <div class="sociolect-card" data-sociolect="jejemon">
+                    <div class="card-icon">✨</div>
+                    <h3 class="card-title">Jejemon</h3>
+                    <p class="card-description">Text speak style na uso noong 2000s hanggang ngayon</p>
+                    <div class="card-hover-effect"></div>
+                </div>
+
+                <div class="sociolect-card" data-sociolect="gen-alpha">
+                    <div class="card-icon">🔥</div>
+                    <h3 class="card-title">Gen Alpha Slang</h3>
+                    <p class="card-description">Mga salitang uso sa kabataan at social media ngayon</p>
+                    <div class="card-hover-effect"></div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Sociolect View Page -->
+        <div id="sociolectPage" class="page">
+            <button class="back-btn" id="backBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"/>
+                </svg>
+                Bumalik
+            </button>
+
+            <div class="sociolect-header">
+                <div class="sociolect-icon" id="currentIcon">💅</div>
+                <h2 class="sociolect-title" id="currentSociolect">Gay Lingo</h2>
+            </div>
+
+            <div class="search-container">
+                <input type="text" id="searchInput" class="search-input" placeholder="Maghanap ng salita...">
+                <svg class="search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.35-4.35"/>
+                </svg>
+            </div>
+
+            <div id="wordList" class="word-list">
+                <!-- Words will be dynamically loaded here -->
+            </div>
+
+            <div id="noResults" class="no-results" style="display: none;">
+                <div class="no-results-icon">🔍</div>
+                <p>Walang nahanap na salita</p>
+                <small>Subukang maghanap ng ibang salita</small>
+            </div>
+        </div>
+
+        <!-- Word Detail Modal -->
+        <div id="wordModal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" id="closeModal">&times;</button>
+                <div class="modal-body">
+                    <h2 class="modal-word" id="modalWord"></h2>
+                    <div class="modal-badge" id="modalBadge"></div>
+                    
+                    <div class="modal-section">
+                        <h3>Kahulugan</h3>
+                        <p id="modalMeaning"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>Halimbawa</h3>
+                        <p class="example-text" id="modalExample"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>Pormal na Tagalog</h3>
+                        <p id="modalFormal"></p>
+                    </div>
+
+                    <div class="modal-section">
+                        <h3>English Translation</h3>
+                        <p id="modalEnglish"></p>
+                    </div>
+
+                    <button class="favorite-btn" id="favoriteBtn">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path>
+                        </svg>
+                        Idagdag sa Paborito
+                    </button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Settings Modal -->
+    <div id="settingsModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeSettings">&times;</button>
+            <div class="modal-body">
+                <h2 class="modal-title">Settings</h2>
+                
+                <div class="settings-section">
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Dark Mode</h3>
+                            <p>Baguhin ang kulay ng tema</p>
+                        </div>
+                        <label class="toggle-switch">
+                            <input type="checkbox" id="darkModeToggle">
+                            <span class="toggle-slider"></span>
+                        </label>
+                    </div>
+
+                    <div class="setting-item">
+                        <div class="setting-info">
+                            <h3>Laki ng Font</h3>
+                            <p>Ayusin ang laki ng teksto</p>
+                        </div>
+                        <select id="fontSizeSelect" class="setting-select">
+                            <option value="small">Maliit</option>
+                            <option value="medium" selected>Katamtaman</option>
+                            <option value="large">Malaki</option>
+                        </select>
+                    </div>
+
+                    <div class="setting-item">
+                        <button class="clear-history-btn" id="clearHistoryBtn">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <polyline points="3 6 5 6 21 6"></polyline>
+                                <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                            </svg>
+                            I-clear ang Search History
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button class="modal-close" id="closeLogin">&times;</button>
+            <div class="modal-body">
+                <h2 class="modal-title">Login sa LingoBridge</h2>
+                
+                <div class="login-form">
+                    <div class="form-group">
+                        <label for="username">Username</label>
+                        <input type="text" id="username" class="form-input" placeholder="Ilagay ang iyong username">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" class="form-input" placeholder="Ilagay ang iyong password">
+                    </div>
+
+                    <button class="login-btn" id="loginBtn">Mag-login</button>
+                    <p class="login-note">Bagong user? Mag-login lang para gumawa ng account</p>
+                </div>
+
+                <div class="user-profile" id="userProfile" style="display: none;">
+                    <div class="profile-avatar">
+                        <svg width="60" height="60" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"></path>
+                            <circle cx="12" cy="7" r="4"></circle>
+                        </svg>
+                    </div>
+                    <h3 id="profileUsername"></h3>
+                    <p class="profile-stats">
+                        <span id="searchCount">0</span> mga salitang hinanap
+                    </p>
+                    <button class="logout-btn" id="logoutBtn">Mag-logout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- GabayLingo AI Assistant -->
+    <div class="ai-assistant">
+        <button class="ai-chat-btn" id="aiChatBtn">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+            </svg>
+            <span class="ai-badge">GabayLingo</span>
+        </button>
+
+        <div class="ai-chat-window" id="aiChatWindow">
+            <div class="ai-chat-header">
+                <div class="ai-header-info">
+                    <h3>GabayLingo 🤖</h3>
+                    <p>Iyong Filipino Virtual Assistant</p>
+                </div>
+                <div class="ai-header-actions">
+                    <button class="ai-mode-toggle" id="aiModeToggle" title="Toggle Mode">
+                        <span class="mode-text">Casual</span>
+                    </button>
+                    <button class="ai-clear-btn" id="aiClearBtn" title="Clear Conversation">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <polyline points="3 6 5 6 21 6"></polyline>
+                            <path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"></path>
+                        </svg>
+                    </button>
+                    <button class="ai-minimize-btn" id="aiMinimizeBtn">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div class="ai-chat-messages" id="aiChatMessages">
+                <div class="ai-message ai-message-bot">
+                    <div class="ai-avatar">🤖</div>
+                    <div class="ai-bubble">
+                        Kumusta! Ako si GabayLingo 👋 Ano ang gusto mong malaman tungkol sa sosyolek ngayon?
+                    </div>
+                </div>
+            </div>
+
+            <div class="ai-chat-input-container">
+                <input type="text" id="aiChatInput" class="ai-chat-input" placeholder="Magtanong tungkol sa sosyolek...">
+                <button class="ai-send-btn" id="aiSendBtn">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="22" y1="2" x2="11" y2="13"></line>
+                        <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <p id="notificationText"></p>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <img src="logo.jpg" alt="ASHS Logo" class="footer-logo">
+                <h3>LingoBridge</h3>
+                <p>Tulay sa Wikang Filipino</p>
+            </div>
+            <div class="footer-section">
+                <h4>Alangilan Senior High School</h4>
+                <p>Upper HS Building</p>
+                <p>Paranaque City, NCR</p>
+            </div>
+            <div class="footer-section">
+                <h4>Quick Links</h4>
+                <p>📚 5 Sociolects</p>
+                <p>💬 GabayLingo AI</p>
+                <p>⚙️ Settings</p>
+            </div>
+            <div class="footer-section">
+                <h4>Educational Platform</h4>
+                <p>© 2026 ASHS</p>
+                <p>For educational use</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>Made with ❤️ for Filipino language education | Version 1.0</p>
+        </div>
+    </footer>
+
+    <script src="data.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
